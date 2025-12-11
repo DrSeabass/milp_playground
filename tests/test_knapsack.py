@@ -60,3 +60,55 @@ def test_empty_knapsack():
     assert solution.total_value == 0
     assert solution.total_weight == 0
     assert len(solution.selected_items) == 0
+
+
+def test_all_items_too_heavy():
+    """Test when every item exceeds the capacity."""
+    items = [
+        Item("boulder", value=100, weight=50),
+        Item("anvil", value=80, weight=40),
+        Item("safe", value=200, weight=100),
+    ]
+    problem = KnapsackProblem(items=items, capacity=10)
+
+    solution = solve_knapsack(problem)
+
+    assert solution.total_value == 0
+    assert solution.total_weight == 0
+    assert len(solution.selected_items) == 0
+
+
+def test_zero_value_items():
+    """Test that zero-value items are not selected over valuable ones."""
+    items = [
+        Item("worthless_light", value=0, weight=1),
+        Item("worthless_heavy", value=0, weight=5),
+        Item("valuable", value=50, weight=3),
+    ]
+    problem = KnapsackProblem(items=items, capacity=10)
+
+    solution = solve_knapsack(problem)
+
+    # Should only select the valuable item
+    assert solution.total_value == 50
+    assert solution.total_weight == 3
+    assert len(solution.selected_items) == 1
+
+    selected_names = {item.name for item in solution.selected_items}
+    assert selected_names == {"valuable"}
+
+
+def test_all_zero_value_items():
+    """Test when all items have zero value."""
+    items = [
+        Item("junk1", value=0, weight=1),
+        Item("junk2", value=0, weight=2),
+        Item("junk3", value=0, weight=3),
+    ]
+    problem = KnapsackProblem(items=items, capacity=10)
+
+    solution = solve_knapsack(problem)
+
+    # Any solution with value 0 is optimal; we just verify constraints
+    assert solution.total_value == 0
+    assert solution.total_weight <= 10
