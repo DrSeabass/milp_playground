@@ -75,3 +75,19 @@ def solve_knapsack(problem: KnapsackProblem) -> KnapsackSolution:
         total_value=total_value,
         total_weight=total_weight
     )
+
+
+def display_problem(problem: KnapsackProblem, solution: KnapsackSolution) -> None:
+    """Display a knapsack problem instance and its solution."""
+    print(f"Capacity: {problem.capacity}")
+    print("\n--- SOLUTION ---")
+    print(f"Total Value:  {solution.total_value}")
+    print(f"Total Weight: {solution.total_weight} / {problem.capacity}")
+    print(f"Items Selected: {len(solution.selected_items)}")
+    for item in solution.selected_items:
+        print(f"  - {item.name}: value={item.value}, weight={item.weight}")
+
+    print("\n--- ALL ITEMS ---")
+    for item in problem.items:
+        selected = "*" if item in solution.selected_items else " "
+        print(f"  [{selected}] {item.name}: value={item.value}, weight={item.weight}")
